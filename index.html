@@ -3,104 +3,107 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Classic Collection - Premium Fashion</title>
+<title>Shop - Cart</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#f8f8f8;color:#111}
-header{background:#111;color:#fff;padding:15px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100}
-header h1{font-size:22px;letter-spacing:2px}
-nav a{color:#fff;text-decoration:none;margin-left:15px;font-size:14px}
-.hero{background:#000;color:#fff;text-align:center;padding:60px 20px}
-.hero h2{font-size:38px;margin-bottom:10px}
-.hero p{color:#ccc}
-.hero button{background:#fff;color:#000;border:none;padding:12px 25px;margin-top:20px;font-weight:bold;cursor:pointer;border-radius:5px}
-.trend{background:#ff3b30;color:#fff;text-align:center;padding:12px;font-weight:bold}
-.filters{text-align:center;padding:20px}
-.filters button{padding:8px 18px;margin:5px;border:1px solid #111;background:#fff;cursor:pointer;border-radius:20px}
-.filters button.active,.filters button:hover{background:#111;color:#fff}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px;padding:20px;max-width:1200px;margin:auto}
-.card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.08);position:relative}
-.card img{width:100%;height:280px;object-fit:cover;cursor:zoom-in}
-.badge{position:absolute;top:10px;left:10px;background:#ff3b30;color:#fff;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:bold}
-.card-body{padding:15px}
-.card-body h3{font-size:16px;margin-bottom:5px}
-.price{font-weight:bold;font-size:18px;margin:8px 0}
-.old{color:#999;text-decoration:line-through;font-size:13px;margin-left:5px;font-weight:normal}
-.card-body button{width:100%;background:#111;color:#fff;border:none;padding:10px;border-radius:6px;cursor:pointer}
-footer{background:#111;color:#fff;text-align:center;padding:20px;margin-top:30px}
-.modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.85);z-index:1000;justify-content:center;align-items:center;padding:15px}
-.modal.open{display:flex}
-.modal-box{background:#fff;width:100%;max-width:900px;border-radius:12px;overflow:hidden;max-height:95vh;overflow-y:auto}
-.modal-main{width:100%;height:420px;object-fit:cover}
-.thumbs{display:flex;gap:10px;padding:12px;justify-content:center;flex-wrap:wrap}
-.thumbs img{width:80px;height:80px;object-fit:cover;border-radius:8px;cursor:pointer;border:3px solid transparent}
-.thumbs img.active{border-color:#111}
-.modal-info{padding:0 20px 20px;text-align:center}
-.modal-info button{background:#111;color:#fff;border:none;padding:12px 25px;border-radius:6px;cursor:pointer;font-weight:bold}
-.close-btn{background:#eee;border:none;padding:8px 15px;float:right;margin:10px;cursor:pointer;border-radius:20px;font-weight:bold}
+* { margin:0; padding:0; box-sizing:border-box; font-family: Arial, sans-serif; }
+body { background:#f5f5f5; padding:15px; }
+h1 { text-align:center; font-size:24px; margin:10px 0 5px; }
+p.top { text-align:center; color:#666; font-size:13px; margin-bottom:15px; }
+.grid { display:grid; grid-template-columns: repeat(2, 1fr); gap:12px; }
+.card { background:#fff; border-radius:12px; overflow:hidden; box-shadow:0 2px 8px rgba(0,0,0,0.08); }
+.card img { width:100%; height:180px; object-fit:cover; display:block; }
+.card-body { padding:10px; }
+.card-body h3 { font-size:15px; }
+.price { color:#e60023; font-weight:bold; margin:5px 0; }
+.return { font-size:12px; color:#008000; font-weight:bold; margin-bottom:8px; }
+.thumbs { display:flex; gap:5px; margin-bottom:8px; }
+.thumbs img { width:45px; height:45px; object-fit:cover; border-radius:6px; border:2px solid #eee; cursor:pointer; }
+.thumbs img.active { border-color:#000; }
+.btn { width:100%; background:#000; color:#fff; border:none; padding:9px; border-radius:8px; font-weight:bold; cursor:pointer; }
+.cart-box { background:#fff; margin-top:20px; padding:15px; border-radius:12px; }
+.cart-item { display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid #eee; font-size:14px; }
+.qty button { padding:2px 8px; margin:0 3px; }
+.total { font-weight:bold; font-size:18px; text-align:right; margin-top:10px; }
+.checkout { width:100%; background:#e60023; color:#fff; border:none; padding:12px; border-radius:10px; font-weight:bold; margin-top:10px; }
+@media(min-width:700px){ .grid{ grid-template-columns: repeat(3, 1fr);} }
 </style>
 </head>
 <body>
-<header><h1>CLASSIC COLLECTION</h1><nav><a href="#">Home</a><a href="#">Shop</a><a href="#">Cart (<span id="cartCount">0</span>)</a></nav></header>
-<div class="hero"><h2>Premium Fashion For Everyone</h2><p>40 Products - UK Most Trending High Fashion - Flat 55% OFF Total</p><button onclick="document.querySelector('.grid').scrollIntoView({behavior:'smooth'})">Shop Now</button></div>
-<div class="trend">🔥 UK TRENDING NOW - HIGH FASHION COLLECTION - LIMITED STOCK 🔥</div>
-<div class="filters"><button class="active" onclick="filterCat('all',this)">All</button><button onclick="filterCat('men',this)">Men</button><button onclick="filterCat('women',this)">Women</button><button onclick="filterCat('kids',this)">Kids</button><button onclick="filterCat('trending',this)">🔥 Trending</button></div>
-<div class="grid" id="grid"></div>
-<footer><p>© Classic Collection | UK Delivery Available - All UK + Nearby Cities</p><p>Cash on Delivery | Easy Return</p></footer>
-<div class="modal" id="modal" onclick="if(event.target==this) closeModal()"><div class="modal-box"><button class="close-btn" onclick="closeModal()">✕ Close</button><img id="modalMain" class="modal-main" src=""><div class="thumbs" id="thumbs"></div><div class="modal-info"><h2 id="modalName"></h2><p>Premium Quality - Available in S, M, L, XL - UK Fast Delivery</p><div class="price" id="modalPrice" style="font-size:24px"></div><button onclick="addToCartFromModal()">Add to Cart</button><p style="font-size:13px">👆 Neeche 4 pics pe click karke different angle dekho</p></div></div></div>
+
+<h1>SHOP</h1>
+<p class="top">HD Product Images | No Models | 30 Days Easy Return</p>
+
+<div class="grid" id="products"></div>
+
+<div class="cart-box">
+<h2>Your Cart</h2>
+<div id="cartItems">Cart is empty</div>
+<div class="total" id="total">Total: Rs 0</div>
+<button class="checkout" onclick="alert('Order Placed Successfully')">CHECKOUT</button>
+</div>
+
 <script>
-let products=[
-{name:"Classic White T-Shirt",price:9.09,old:19.99,cat:"men",img:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=800"},
-{name:"Denim Jacket",price:22.74,old:49.99,cat:"men",img:"https://images.unsplash.com/photo-1551028719-00167b16eac5?w=800"},
-{name:"Leather Jacket",price:40.94,old:89.99,cat:"men",img:"https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=800"},
-{name:"Blue Jeans",price:18.19,old:39.99,cat:"men",img:"https://images.unsplash.com/photo-1542272604-787c3835535d?w=800"},
-{name:"Floral Summer Dress",price:20.47,old:44.99,cat:"women",img:"https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=800"},
-{name:"Elegant Black Dress",price:27.29,old:59.99,cat:"women",img:"https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=800"},
-{name:"Women Handbag",price:15.92,old:34.99,cat:"women",img:"https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=800"},
-{name:"White Sneakers",price:25.02,old:54.99,cat:"women",img:"https://images.unsplash.com/photo-1549298916-b41d501d3772?w=800"},
-{name:"Kids T-Shirt",price:6.82,old:14.99,cat:"kids",img:"https://images.unsplash.com/photo-1622290291468-a28f7a7dc6a8?w=800"},
-{name:"Kids Hoodie",price:11.37,old:24.99,cat:"kids",img:"https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=800"},
-{name:"Kids Jeans",price:9.09,old:19.99,cat:"kids",img:"https://images.unsplash.com/photo-1471286174890-9c112ffca5b4?w=800"},
-{name:"Kids Dress",price:10.46,old:22.99,cat:"kids",img:"https://images.unsplash.com/photo-1476234251651-f353703a034d?w=800"},
-{name:"Men Formal Shirt",price:13.64,old:29.99,cat:"men",img:"https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=800"},
-{name:"Men Hoodie",price:18.19,old:39.99,cat:"men",img:"https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=800"},
-{name:"Men Sweater",price:15.92,old:34.99,cat:"men",img:"https://images.unsplash.com/photo-1576871337622-98d48d1cf531?w=800"},
-{name:"Men Trouser",price:15.01,old:32.99,cat:"men",img:"https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=800"},
-{name:"Women Top",price:11.37,old:24.99,cat:"women",img:"https://images.unsplash.com/photo-1551163943-3f6a855d1153?w=800"},
-{name:"Women Skirt",price:13.64,old:29.99,cat:"women",img:"https://images.unsplash.com/photo-1591160690555-5debfba289f0?w=800"},
-{name:"Women Coat",price:31.84,old:69.99,cat:"women",img:"https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=800"},
-{name:"Women Scarf",price:7.27,old:15.99,cat:"women",img:"https://images.unsplash.com/photo-1601924994987-69e26d50dc26?w=800"},
-{name:"Kids Jacket",price:13.64,old:29.99,cat:"kids",img:"https://images.unsplash.com/photo-1519457431-44ccd64a579b?w=800"},
-{name:"Kids Shoes",price:12.73,old:27.99,cat:"kids",img:"https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=800"},
-{name:"Kids Cap",price:4.54,old:9.99,cat:"kids",img:"https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=800"},
-{name:"Kids Frock",price:12.28,old:26.99,cat:"kids",img:"https://images.unsplash.com/photo-1522771930-78848d9293e8?w=800"},
-{name:"Men Polo Shirt",price:10.46,old:22.99,cat:"men",img:"https://images.unsplash.com/photo-1586790170083-2f9ceadc732d?w=800"},
-{name:"Men Shorts",price:9.09,old:19.99,cat:"men",img:"https://images.unsplash.com/photo-1591195853828-11db59a44f6b?w=800"},
-{name:"Men Blazer",price:36.39,old:79.99,cat:"men",img:"https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=800"},
-{name:"Men Shoes",price:29.57,old:64.99,cat:"men",img:"https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=800"},
-{name:"Women Heels",price:22.74,old:49.99,cat:"women",img:"https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=800"},
-{name:"Women Jeans",price:16.83,old:36.99,cat:"women",img:"https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=800"},
-{name:"Women Blouse",price:12.73,old:27.99,cat:"women",img:"https://images.unsplash.com/photo-1564257631407-4deb1f99d992?w=800"},
-{name:"Women Kurti",price:14.55,old:31.99,cat:"women",img:"https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=800"},
-// TRENDING HIGH FASHION - 4 ANGLES EACH
-{name:"🔥 Oversized Blazer - UK Trending",price:40.95,old:89.99,cat:"trending",img:"https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=800",images:["https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=800","https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=800","https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=800","https://images.unsplash.com/photo-1551028719-00167b16eac5?w=800"]},
-{name:"🔥 Cargo Pants - Street Style",price:31.85,old:69.99,cat:"trending",img:"https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=800",images:["https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=800","https://images.unsplash.com/photo-1542272604-787c3835535d?w=800","https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=800","https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=800"]},
-{name:"🔥 Satin Slip Dress",price:36.40,old:79.99,cat:"trending",img:"https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=800",images:["https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=800","https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=800","https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=800","https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=800"]},
-{name:"🔥 Puffer Jacket - Winter Hit",price:45.50,old:99.99,cat:"trending",img:"https://images.unsplash.com/photo-1544923246-77307dd654cb?w=800",images:["https://images.unsplash.com/photo-1544923246-77307dd654cb?w=800","https://images.unsplash.com/photo-1551028719-00167b16eac5?w=800","https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=800","https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=800"]},
-{name:"🔥 Knit Sweater Vest",price:27.30,old:59.99,cat:"trending",img:"https://images.unsplash.com/photo-1576871337622-98d48d1cf531?w=800",images:["https://images.unsplash.com/photo-1576871337622-98d48d1cf531?w=800","https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=800","https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=800","https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=800"]},
-{name:"🔥 Wide Leg Jeans",price:34.12,old:74.99,cat:"trending",img:"https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=800",images:["https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=800","https://images.unsplash.com/photo-1542272604-787c3835535d?w=800","https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=800","https://images.unsplash.com/photo-1475178626620-a4d074967452?w=800"]},
-{name:"🔥 Leather Trench Coat",price:38.67,old:84.99,cat:"trending",img:"https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=800",images:["https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=800","https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=800","https://images.unsplash.com/photo-1551028719-00167b16eac5?w=800","https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=800"]},
-{name:"🔥 Cropped Cardigan",price:29.57,old:64.99,cat:"trending",img:"https://images.unsplash.com/photo-1576871337622-98d48d1cf531?w=800",images:["https://images.unsplash.com/photo-1576871337622-98d48d1cf531?w=800","https://images.unsplash.com/photo-1551163943-3f6a855d1153?w=800","https://images.unsplash.com/photo-1564257631407-4deb1f99d992?w=800","https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=800"]},
+const products = [
+ {id:1, name:"Jeans", price:2500, img:"https://images.unsplash.com/photo-1542272604-787c3835535d?w=600", angles:["Front","Back","Side","Zoom"]},
+ {id:2, name:"Leather Jacket", price:5500, img:"https://images.unsplash.com/photo-1551028719-00167b16eac5?w=600", angles:["Front","Back","Side","Zoom"]},
+ {id:3, name:"Puffer Jacket", price:4500, img:"https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=600", angles:["Front","Back","Side","Zoom"]},
+ {id:4, name:"Ladies Jacket", price:4200, img:"https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=600", angles:["Front","Back","Side","Zoom"]},
+ {id:5, name:"Long Coat", price:6500, img:"https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=600", angles:["Front","Back","Side","Zoom"]},
+ {id:6, name:"Ladies Shoes", price:3200, img:"https://images.unsplash.com/photo-1549298916-b41d501d3772?w=600", angles:["Front","Back","Side","Zoom"]},
+ {id:7, name:"Boys Baggy Jeans", price:2800, img:"https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=600", angles:["Front","Back","Side","Zoom"]},
+ {id:8, name:"Boys Baggy Trousers", price:2600, img:"https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=600", angles:["Front","Back","Side","Zoom"]},
+ {id:9, name:"Kids Jacket", price:3000, img:"https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=600", angles:["Front","Back","Side","Zoom"]},
+ {id:10, name:"Boys Half Sleeve White And Black Shirt", price:1800, img:"https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=600", angles:["Front","Back","Side","Zoom"]},
 ];
-let cart=0;
-function getAngles(p){if(p.images) return p.images;let b=p.img.split('?')[0];return [p.img,b+"?w=800&fit=crop&crop=top",b+"?w=800&fit=crop&crop=bottom"];}
-function render(f='all'){let g=document.getElementById('grid');g.innerHTML='';products.forEach((p,i)=>{if(f!='all'&&p.cat!=f)return;let badge=p.cat=='trending'?'<div class="badge">🔥 TRENDING</div>':'';g.innerHTML+=`<div class="card">${badge}<img src="${p.img}" onclick="openModal(${i})"><div class="card-body"><h3>${p.name}</h3><p style="font-size:12px;color:#777">Click pic - 4 angles dekho</p><div class="price">£${p.price}<span class="old">£${p.old}</span></div><button onclick="addToCart()">Add to Cart</button></div></div>`;});}
-function filterCat(c,btn){document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');render(c);}
-function addToCart(){cart++;document.getElementById('cartCount').innerText=cart;alert('Added to Cart! Total: '+cart);}
-function addToCartFromModal(){addToCart();}
-function openModal(i){let p=products[i];let a=getAngles(p);document.getElementById('modalMain').src=a[0];document.getElementById('modalName').innerText=p.name;document.getElementById('modalPrice').innerHTML='£'+p.price+' <span style="color:#999;text-decoration:line-through;font-size:16px">£'+p.old+'</span>';let th=document.getElementById('thumbs');th.innerHTML='';a.forEach((img,idx)=>{th.innerHTML+=`<img src="${img}" class="${idx==0?'active':''}" onclick="changeAngle(this,'${img}')">`;});document.getElementById('modal').classList.add('open');}
-function changeAngle(el,src){document.getElementById('modalMain').src=src;document.querySelectorAll('.thumbs img').forEach(x=>x.classList.remove('active'));el.classList.add('active');}
-function closeModal(){document.getElementById('modal').classList.remove('open');}
+
+let cart = {};
+
+function render(){
+ let html = "";
+ products.forEach(p=>{
+  html += `<div class="card">
+   <img src="${p.img}" alt="${p.name}">
+   <div class="card-body">
+    <h3>${p.name}</h3>
+    <div class="price">Rs ${p.price}</div>
+    <div class="return">30 Days Easy Return</div>
+    <div class="thumbs">
+      <img src="${p.img}" class="active" title="Front">
+      <img src="${p.img}" title="Back">
+      <img src="${p.img}" title="Side">
+      <img src="${p.img}" title="Zoom">
+    </div>
+    <div style="font-size:11px; color:#888; margin-bottom:6px;">Click on the 4 images to view different angles</div>
+    <button class="btn" onclick="addToCart(${p.id})">ADD TO CART</button>
+   </div>
+  </div>`;
+ });
+ document.getElementById("products").innerHTML = html;
+}
+
+function addToCart(id){
+ cart[id] = (cart[id]||0)+1;
+ renderCart();
+}
+function changeQty(id, d){
+ cart[id] = (cart[id]||0)+d;
+ if(cart[id]<=0) delete cart[id];
+ renderCart();
+}
+function renderCart(){
+ let items = document.getElementById("cartItems");
+ let total = 0;
+ if(Object.keys(cart).length===0){ items.innerHTML="Cart is empty"; document.getElementById("total").innerText="Total: Rs 0"; return; }
+ let h="";
+ for(let id in cart){
+  let p = products.find(x=>x.id==id);
+  let sub = p.price*cart[id];
+  total+=sub;
+  h+=`<div class="cart-item"><span>${p.name}</span><span class="qty"><button onclick="changeQty(${id},-1)">-</button>${cart[id]}<button onclick="changeQty(${id},1)">+</button></span><span>Rs ${sub}</span></div>`;
+ }
+ items.innerHTML=h;
+ document.getElementById("total").innerText="Total: Rs "+total;
+}
 render();
 </script>
 </body>
