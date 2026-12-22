@@ -4,167 +4,191 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>UK Fashion Store</title>
+<title>CLASSIX COLLECTION</title>
 
 <style>
-* {
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-  font-family:Arial,sans-serif;
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+
+body{background:#f7f6f3;color:#171717}
+
+header{
+ background:#151515;color:white;
+ text-align:center;padding:25px 12px;
 }
-body {
-  background:#f5f5f5;
-  padding:15px;
+header h1{font-size:29px;letter-spacing:3px}
+header p{font-size:12px;color:#ddd;margin-top:8px;letter-spacing:1px}
+
+.sale{
+ background:#a77b42;color:white;
+ text-align:center;padding:10px;font-weight:bold;
+ letter-spacing:1px;
 }
-h1 {
-  text-align:center;
-  font-size:28px;
-  margin:15px 0 5px;
+
+main{padding:15px;max-width:1250px;margin:auto}
+
+.section-title{
+ margin:30px 0 15px;
+ font-size:22px;
+ letter-spacing:1px;
+ border-bottom:2px solid #a77b42;
+ padding-bottom:10px;
 }
-.top {
-  text-align:center;
-  color:#666;
-  font-size:13px;
-  margin-bottom:20px;
+
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:13px;
 }
-.section-title {
-  font-size:21px;
-  margin:25px 0 12px;
-  padding-bottom:8px;
-  border-bottom:2px solid #222;
+
+.card{
+ background:white;
+ border-radius:9px;
+ overflow:hidden;
+ box-shadow:0 3px 12px #00000012;
 }
-.grid {
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:12px;
+
+.main-img{
+ width:100%;height:210px;
+ object-fit:cover;display:block;
+ background:#eee;
 }
-.card {
-  background:#fff;
-  border-radius:12px;
-  overflow:hidden;
-  box-shadow:0 2px 8px rgba(0,0,0,.08);
+
+.card-body{padding:11px}
+
+.card h3{font-size:14px;min-height:34px}
+
+.category{
+ font-size:10px;
+ color:#927044;
+ letter-spacing:1px;
+ margin-bottom:7px;
+ display:block;
 }
-.card > img {
-  width:100%;
-  height:180px;
-  object-fit:cover;
-  display:block;
+
+.price{
+ font-size:19px;
+ font-weight:bold;
+ margin:8px 0;
 }
-.card-body {
-  padding:10px;
+
+.old-price{
+ color:#888;
+ text-decoration:line-through;
+ font-size:12px;
+ margin-left:5px;
+ font-weight:normal;
 }
-.card-body h3 {
-  font-size:14px;
-  min-height:34px;
+
+.discount{
+ color:#a50000;
+ font-size:11px;
+ font-weight:bold;
 }
-.category {
-  display:inline-block;
-  background:#eee;
-  padding:4px 7px;
-  border-radius:5px;
-  font-size:10px;
-  margin-bottom:7px;
+
+.return{
+ color:#16803b;
+ font-size:11px;
+ margin:8px 0;
 }
-.price {
-  color:#e60023;
-  font-weight:bold;
-  margin:7px 0;
-  font-size:17px;
+
+.thumbs{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:5px;
+ margin:10px 0;
 }
-.return {
-  font-size:12px;
-  color:green;
-  font-weight:bold;
-  margin-bottom:8px;
+
+.thumbs img{
+ width:100%;height:52px;
+ object-fit:cover;
+ border:2px solid #eee;
+ border-radius:5px;
+ cursor:pointer;
 }
-.thumbs {
-  display:flex;
-  gap:5px;
-  margin-bottom:8px;
+
+.thumbs img.active{border-color:#a77b42}
+
+.view-label{
+ font-size:10px;
+ color:#777;
+ text-align:center;
 }
-.thumbs img {
-  width:25%;
-  height:45px;
-  object-fit:cover;
-  border-radius:5px;
-  border:2px solid #eee;
-  cursor:pointer;
+
+.btn{
+ background:#171717;color:white;
+ width:100%;border:0;
+ padding:11px;border-radius:5px;
+ margin-top:10px;
+ font-weight:bold;cursor:pointer;
 }
-.thumbs img.active {
-  border-color:#000;
+
+.btn:hover{background:#a77b42}
+
+.cart-box{
+ background:white;
+ padding:18px;
+ margin:30px 0;
+ border-radius:9px;
 }
-.btn {
-  width:100%;
-  background:#000;
-  color:#fff;
-  border:none;
-  padding:10px;
-  border-radius:8px;
-  font-weight:bold;
-  cursor:pointer;
+
+.cart-item{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:5px;
+ padding:12px 0;
+ border-bottom:1px solid #eee;
+ font-size:12px;
 }
-.btn:active,.checkout:active {
-  opacity:.7;
+
+.qty button{padding:4px 9px;cursor:pointer}
+
+.total{
+ text-align:right;
+ font-size:20px;
+ font-weight:bold;
+ margin-top:15px;
 }
-.cart-box {
-  background:#fff;
-  margin-top:25px;
-  padding:15px;
-  border-radius:12px;
+
+.checkout{
+ background:#a77b42;
+ color:white;
+ border:0;width:100%;
+ padding:14px;
+ margin-top:15px;
+ border-radius:5px;
+ font-weight:bold;cursor:pointer;
 }
-.cart-item {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:5px;
-  padding:10px 0;
-  border-bottom:1px solid #eee;
-  font-size:12px;
+
+footer{
+ background:#151515;color:white;
+ text-align:center;padding:22px;
+ font-size:12px;
 }
-.qty {
-  white-space:nowrap;
+
+@media(min-width:700px){
+ .grid{grid-template-columns:repeat(3,1fr);gap:20px}
+ .main-img{height:290px}
 }
-.qty button {
-  padding:3px 8px;
-  margin:0 3px;
-  cursor:pointer;
-}
-.total {
-  font-weight:bold;
-  font-size:19px;
-  text-align:right;
-  margin-top:12px;
-}
-.checkout {
-  width:100%;
-  background:#e60023;
-  color:#fff;
-  border:none;
-  padding:13px;
-  border-radius:10px;
-  font-weight:bold;
-  margin-top:12px;
-  cursor:pointer;
-}
-@media(min-width:700px) {
-  .grid {
-    grid-template-columns:repeat(3,1fr);
-    gap:18px;
-  }
-  .card > img {
-    height:230px;
-  }
+
+@media(min-width:1050px){
+ .grid{grid-template-columns:repeat(4,1fr)}
 }
 </style>
 </head>
 
 <body>
 
-<h1>UK FASHION STORE</h1>
-<p class="top">
-Premium Fashion | Quality Products | 30 Days Easy Returns
-</p>
+<header>
+<h1>CLASSIX COLLECTION</h1>
+<p>PREMIUM FASHION • STYLE • QUALITY</p>
+</header>
+
+<div class="sale">
+30% OFF SELECTED FASHION COLLECTION
+</div>
+
+<main>
 
 <h2 class="section-title">BOYS COLLECTION</h2>
 <div class="grid" id="boys"></div>
@@ -177,223 +201,210 @@ Premium Fashion | Quality Products | 30 Days Easy Returns
 
 <div class="cart-box">
 <h2>Your Shopping Cart</h2>
-<div id="cartItems">Cart is empty</div>
+<div id="cartItems">Your cart is empty.</div>
 <div class="total" id="total">Total: £0.00</div>
-<button class="checkout" onclick="checkout()">
-CHECKOUT
-</button>
+<button class="checkout" onclick="checkout()">CHECKOUT</button>
 </div>
+
+</main>
+
+<footer>
+CLASSIX COLLECTION<br><br>
+Premium Fashion Store | United Kingdom
+</footer>
 
 <script>
 
-// PRODUCT COLLECTION
-// Prices are initial suggested GBP prices.
+// 30 PRODUCTS
+// Prices include 30% reduction from previous suggested prices.
 
-const products = [
+const products=[
 
- // BOYS - 10 PRODUCTS
+// BOYS
 
- {id:1,category:"boys",name:"Men's Leather Jacket",price:49.99,img:"https://images.unsplash.com/photo-1551028719-00167b16eac5?w=600"},
- {id:2,category:"boys",name:"Men's Denim Jacket",price:34.99,img:"https://images.unsplash.com/photo-1576995853123-5a10305d93c0?w=600"},
- {id:3,category:"boys",name:"Men's Baggy Trousers",price:24.99,img:"https://images.unsplash.com/photo-1517438476312-10d79c077509?w=600"},
- {id:4,category:"boys",name:"Men's Baggy Jeans",price:29.99,img:"https://images.unsplash.com/photo-1542272604-787c3835535d?w=600"},
- {id:5,category:"boys",name:"Men's Fashion Caps",price:12.99,img:"https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=600"},
- {id:6,category:"boys",name:"Men's Straight Jeans",price:27.99,img:"https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=600"},
- {id:7,category:"boys",name:"White Half Sleeve Shirt",price:16.99,img:"https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=600"},
- {id:8,category:"boys",name:"Men's Sweater",price:25.99,img:"https://images.unsplash.com/photo-1610652492500-ded49ceeb378?w=600"},
- {id:9,category:"boys",name:"Men's Joggers",price:22.99,img:"https://images.unsplash.com/photo-1552902865-b72c031ac5ea?w=600"},
- {id:10,category:"boys",name:"Men's Casual Shoes",price:32.99,img:"https://images.unsplash.com/photo-1549298916-b41d501d3772?w=600"},
+{id:1,cat:"boys",name:"Leather Jacket",price:34.99,old:49.99,tags:"mens,leather,jacket"},
+{id:2,cat:"boys",name:"Denim Jacket",price:24.49,old:34.99,tags:"mens,denim,jacket"},
+{id:3,cat:"boys",name:"Baggy Trousers",price:17.49,old:24.99,tags:"mens,baggy,trousers"},
+{id:4,cat:"boys",name:"Baggy Jeans",price:20.99,old:29.99,tags:"mens,baggy,jeans"},
+{id:5,cat:"boys",name:"Fashion Caps",price:9.09,old:12.99,tags:"mens,baseball,cap"},
+{id:6,cat:"boys",name:"Straight Jeans",price:19.59,old:27.99,tags:"mens,straight,jeans"},
+{id:7,cat:"boys",name:"White Half Sleeve Shirt",price:11.89,old:16.99,tags:"mens,white,shirt"},
+{id:8,cat:"boys",name:"Sweater",price:18.19,old:25.99,tags:"mens,knit,sweater"},
+{id:9,cat:"boys",name:"Joggers",price:16.09,old:22.99,tags:"mens,joggers,sportswear"},
+{id:10,cat:"boys",name:"Shoes",price:23.09,old:32.99,tags:"mens,casual,shoes"},
 
- // LADIES - 10 PRODUCTS
+// LADIES
 
- {id:11,category:"ladies",name:"Ladies Long Coat",price:54.99,img:"https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=600"},
- {id:12,category:"ladies",name:"Ladies Sandals",price:24.99,img:"https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=600"},
- {id:13,category:"ladies",name:"Ladies Casual Coat",price:44.99,img:"https://images.unsplash.com/photo-1548624149-f3e5c2b90c93?w=600"},
- {id:14,category:"ladies",name:"Ladies Fashion Shoes",price:34.99,img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600"},
- {id:15,category:"ladies",name:"Ladies Winter Cap",price:12.99,img:"https://images.unsplash.com/photo-1576871337622-98d48d1cf531?w=600"},
- {id:16,category:"ladies",name:"Ladies Sweater",price:27.99,img:"https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=600"},
- {id:17,category:"ladies",name:"Ladies Trousers",price:25.99,img:"https://images.unsplash.com/photo-1506629905607-d9d3b4f6e8c7?w=600"},
- {id:18,category:"ladies",name:"Ladies T-Shirt",price:15.99,img:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600"},
- {id:19,category:"ladies",name:"Ladies Fashion Handbag",price:39.99,img:"https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=600"},
- {id:20,category:"ladies",name:"Ladies Summer Shirt",price:19.99,img:"https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?w=600"},
+{id:11,cat:"ladies",name:"Ladies Long Coat",price:38.49,old:54.99,tags:"womens,long,coat"},
+{id:12,cat:"ladies",name:"Ladies Sandals",price:17.49,old:24.99,tags:"womens,sandals,shoes"},
+{id:13,cat:"ladies",name:"Ladies Casual Coat",price:31.49,old:44.99,tags:"womens,casual,coat"},
+{id:14,cat:"ladies",name:"Ladies Shoes",price:24.49,old:34.99,tags:"womens,fashion,shoes"},
+{id:15,cat:"ladies",name:"Ladies Winter Cap",price:9.09,old:12.99,tags:"womens,winter,beanie"},
+{id:16,cat:"ladies",name:"Ladies Sweater",price:19.59,old:27.99,tags:"womens,knit,sweater"},
+{id:17,cat:"ladies",name:"Ladies Trousers",price:18.19,old:25.99,tags:"womens,fashion,trousers"},
+{id:18,cat:"ladies",name:"Ladies T-Shirt",price:11.19,old:15.99,tags:"womens,tshirt"},
+{id:19,cat:"ladies",name:"Ladies Bags",price:27.99,old:39.99,tags:"womens,handbag,purse"},
+{id:20,cat:"ladies",name:"Ladies Summer Shirt",price:13.99,old:19.99,tags:"womens,summer,shirt"},
 
- // KIDS - 10 PRODUCTS
+// KIDS
 
- {id:21,category:"kids",name:"Kids Shoes",price:19.99,img:"https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=600"},
- {id:22,category:"kids",name:"Kids Shirt",price:12.99,img:"https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=600"},
- {id:23,category:"kids",name:"Kids Coat",price:29.99,img:"https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=600"},
- {id:24,category:"kids",name:"Boys Shalwar Kameez",price:24.99,img:"https://images.unsplash.com/photo-1519457431-44ccd64a579b?w=600"},
- {id:25,category:"kids",name:"Kids Jacket",price:27.99,img:"https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=600"},
- {id:26,category:"kids",name:"Kids Fashion Cap",price:9.99,img:"https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=600"},
- {id:27,category:"kids",name:"Kids Pants",price:14.99,img:"https://images.unsplash.com/photo-1503919005314-30d93d07d823?w=600"},
- {id:28,category:"kids",name:"Kids Tracksuit",price:24.99,img:"https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=600"},
- {id:29,category:"kids",name:"Baby Tracksuit",price:18.99,img:"https://images.unsplash.com/photo-1519689680058-324335c77eba?w=600"},
- {id:30,category:"kids",name:"Kids Hoodie",price:19.99,img:"https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=600"}
+{id:21,cat:"kids",name:"Kids Shoes",price:13.99,old:19.99,tags:"kids,children,shoes"},
+{id:22,cat:"kids",name:"Kids Shirt",price:9.09,old:12.99,tags:"kids,children,shirt"},
+{id:23,cat:"kids",name:"Kids Coat",price:20.99,old:29.99,tags:"kids,children,coat"},
+{id:24,cat:"kids",name:"Boys Shalwar Kameez",price:17.49,old:24.99,tags:"boys,shalwar,kameez"},
+{id:25,cat:"kids",name:"Kids Jacket",price:19.59,old:27.99,tags:"kids,children,jacket"},
+{id:26,cat:"kids",name:"Kids Cap",price:6.99,old:9.99,tags:"kids,children,cap"},
+{id:27,cat:"kids",name:"Kids Pants",price:10.49,old:14.99,tags:"kids,children,pants"},
+{id:28,cat:"kids",name:"Kids Tracksuit",price:17.49,old:24.99,tags:"kids,children,tracksuit"},
+{id:29,cat:"kids",name:"Baby Tracksuit",price:13.29,old:18.99,tags:"baby,tracksuit"},
+{id:30,cat:"kids",name:"Kids Hoodie",price:13.99,old:19.99,tags:"kids,children,hoodie"}
 
 ];
 
-let cart = {};
+let cart={};
 
-// DISPLAY PRODUCTS
+// IMAGE URL GENERATOR
 
-function render() {
+function imageURL(tags,number){
+ return "https://loremflickr.com/640/800/"+tags+"?lock="+number;
+}
 
- const sections = {
-   boys:document.getElementById("boys"),
-   ladies:document.getElementById("ladies"),
-   kids:document.getElementById("kids")
- };
+// SHOW PRODUCTS
 
- Object.values(sections).forEach(section => {
-   section.innerHTML = "";
+function render(){
+
+ ["boys","ladies","kids"].forEach(cat=>{
+  document.getElementById(cat).innerHTML="";
  });
 
- products.forEach(p => {
+ products.forEach(p=>{
 
-  let card = document.createElement("div");
-  card.className = "card";
+  let card=document.createElement("div");
+  card.className="card";
 
-  card.innerHTML = `
-   <img src="${p.img}" alt="${p.name}" loading="lazy">
+  let views=["front","back","side","detail"];
+
+  card.innerHTML=`
+   <img class="main-img"
+   src="${imageURL(p.tags,p.id*10)}"
+   alt="${p.name}"
+   loading="lazy">
 
    <div class="card-body">
 
-    <span class="category">
-      ${p.category.toUpperCase()}
-    </span>
+    <span class="category">${p.cat.toUpperCase()} COLLECTION</span>
 
     <h3>${p.name}</h3>
 
     <div class="price">
-      £${p.price.toFixed(2)}
+     £${p.price.toFixed(2)}
+     <span class="old-price">£${p.old.toFixed(2)}</span>
     </div>
 
-    <div class="return">
-      30 Days Easy Return
-    </div>
+    <div class="discount">30% PRICE REDUCTION</div>
+
+    <div class="return">30 Days Easy Return</div>
 
     <div class="thumbs">
-      <img src="${p.img}" class="active" alt="Front view">
-      <img src="${p.img}" alt="Back view">
-      <img src="${p.img}" alt="Side view">
-      <img src="${p.img}" alt="Zoom view">
+     ${views.map((v,i)=>`
+      <img src="${imageURL(p.tags,p.id*10+i)}"
+       class="${i===0?'active':''}"
+       data-view="${i}"
+       alt="${p.name} ${v}"
+       loading="lazy">
+     `).join("")}
     </div>
 
-    <div style="font-size:10px;color:#888;margin-bottom:8px;">
-      Front | Back | Side | Zoom
-    </div>
+    <div class="view-label">Front | Back | Side | Detail</div>
 
     <button class="btn" onclick="addToCart(${p.id})">
-      ADD TO CART
+     ADD TO CART
     </button>
 
    </div>
   `;
 
-  // Thumbnail selection
+  const main=card.querySelector(".main-img");
+  const thumbs=card.querySelectorAll(".thumbs img");
 
-  const mainImage = card.querySelector(".card > img");
-  const thumbs = card.querySelectorAll(".thumbs img");
-
-  thumbs.forEach(thumb => {
-    thumb.addEventListener("click", function() {
-      thumbs.forEach(t => t.classList.remove("active"));
-      this.classList.add("active");
-      mainImage.src = this.src;
-    });
+  thumbs.forEach(thumb=>{
+   thumb.addEventListener("click",()=>{
+    thumbs.forEach(t=>t.classList.remove("active"));
+    thumb.classList.add("active");
+    main.src=thumb.src;
+   });
   });
 
-  sections[p.category].appendChild(card);
+  document.getElementById(p.cat).appendChild(card);
 
  });
-
 }
 
-// ADD TO CART
+// CART
 
-function addToCart(id) {
- cart[id] = (cart[id] || 0) + 1;
+function addToCart(id){
+ cart[id]=(cart[id]||0)+1;
  renderCart();
 }
 
-// CHANGE QUANTITY
-
-function changeQty(id,amount) {
- cart[id] = (cart[id] || 0) + amount;
-
- if(cart[id] <= 0) {
-   delete cart[id];
- }
-
+function changeQty(id,amount){
+ cart[id]=(cart[id]||0)+amount;
+ if(cart[id]<=0) delete cart[id];
  renderCart();
 }
 
-// DISPLAY CART
+function renderCart(){
 
-function renderCart() {
+ let items=document.getElementById("cartItems");
+ let total=0;
 
- let items = document.getElementById("cartItems");
- let total = 0;
-
- if(Object.keys(cart).length === 0) {
-   items.innerHTML = "Cart is empty";
-   document.getElementById("total").innerText = "Total: £0.00";
-   return;
+ if(Object.keys(cart).length===0){
+  items.innerHTML="Your cart is empty.";
+  document.getElementById("total").innerText="Total: £0.00";
+  return;
  }
 
- let html = "";
+ let html="";
 
- for(let id in cart) {
+ for(let id in cart){
 
-  let p = products.find(x => x.id == id);
-  let subtotal = p.price * cart[id];
+  let p=products.find(x=>x.id==id);
+  let subtotal=p.price*cart[id];
+  total+=subtotal;
 
-  total += subtotal;
-
-  html += `
+  html+=`
    <div class="cart-item">
-
     <span>${p.name}</span>
-
     <span class="qty">
-      <button onclick="changeQty(${id},-1)">-</button>
-      ${cart[id]}
-      <button onclick="changeQty(${id},1)">+</button>
+     <button onclick="changeQty(${id},-1)">−</button>
+     ${cart[id]}
+     <button onclick="changeQty(${id},1)">+</button>
     </span>
-
-    <span>£${subtotal.toFixed(2)}</span>
-
+    <strong>£${subtotal.toFixed(2)}</strong>
    </div>
   `;
-
  }
 
- items.innerHTML = html;
-
- document.getElementById("total").innerText =
-   "Total: £" + total.toFixed(2);
-
+ items.innerHTML=html;
+ document.getElementById("total").innerText=
+ "Total: £"+total.toFixed(2);
 }
 
-// CHECKOUT
+// CHECKOUT DEMO
 
-function checkout() {
+function checkout(){
 
- if(Object.keys(cart).length === 0) {
-   alert("Your cart is empty!");
-   return;
+ if(Object.keys(cart).length===0){
+  alert("Your cart is empty!");
+  return;
  }
 
- alert("Thank you for shopping with us! Please contact us to complete your order.");
-
+ alert("Thank you for shopping at CLASSIX COLLECTION! Online payment and order processing will be connected in the next step.");
 }
-
-// START WEBSITE
 
 render();
 renderCart();
 
 </script>
-
 </body>
 </html>
