@@ -50,17 +50,20 @@ label{font-weight:bold;font-size:14px}
 <button onclick="goPage3()" style="margin-top:12px">NEXT →</button>
 <button onclick="showPage('page1')" style="background:#777;margin-top:8px">Back</button></div></div>
 
-<div id="page3" class="page"><h2>Confirm Your Details Again</h2>
+<div id="page3" class="page"><h2>Confirm Your Details</h2>
 <p>Please type the same details again. Both must match.</p><div class="box">
-<input id="name2" placeholder="Full Name Again"><input id="phone2" placeholder="Phone Number Again">
-<textarea id="addr2" placeholder="Full Address Again"></textarea>
+<label>Confirm Full Name</label><input id="name2" placeholder="Full Name">
+<label>Confirm Phone Number</label><input id="phone2" placeholder="Phone Number">
+<label>Confirm Email</label><input id="email2" placeholder="Email">
+<label>Confirm Address</label><textarea id="addr2" placeholder="Full Address"></textarea>
 <p id="err" style="color:red;font-weight:bold"></p>
 <button onclick="confirmOrder()" style="background:green">✅ CONFIRM ORDER</button>
 <button onclick="showPage('page2')" style="background:#777;margin-top:8px">Back</button></div></div>
 
-<div id="page4" class="page"><h2>✅ Order Confirmed!</h2><p>Thank you! Payment details will be shared on WhatsApp. Delivery will start after payment.</p>
-<button onclick="location.reload()">Continue Shopping</button></div>
-
+<div id="page4" class="page"><h2>✅ Order Confirmed!</h2>
+<div class="box"><div id="finalOrder"></div>
+<div class="info" style="margin-top:12px">💳 <b>Payment First, Delivery After Payment.</b><br>We will contact you for payment.</div>
+<button onclick="location.reload()" style="background:#777;margin-top:12px">Continue Shopping</button></div></div>
 <script>
 const SHEET_URL="PASTE_YOUR_GOOGLE_SCRIPT_URL_HERE";
 const data={
