@@ -45,15 +45,15 @@ input,textarea{width:100%;padding:12px;margin:7px 0;border:1px solid #ccc;border
 <script>
 const SHEET_URL="PASTE_YOUR_GOOGLE_SCRIPT_URL_HERE";
 let products=[
-{name:"White Shirt",price:9.09,img:"p1.jpg"},
-{name:"Black Cargo Pant",price:9.09,img:"p2.jpg"},
-{name:"Black White Sneakers",price:9.09,img:"p3.jpg"},
-{name:"Black Leather Jacket",price:9.09,img:"p4.jpg"},
-{name:"Black Cap",price:9.09,img:"p5.jpg"},
-{name:"Grey Trouser",price:9.09,img:"p6.jpg"},
-{name:"Cream Sweater",price:9.09,img:"p7.jpg"},
-{name:"Blue Baggy Jeans",price:9.09,img:"p8.jpg"},
-{name:"Blue Denim Jacket",price:9.09,img:"p9.jpg"}
+{name:"White Shirt",price:9.09,img:"shirt.jpg"},
+{name:"Black Cargo Pant",price:9.09,img:"joggers.jpg"},
+{name:"Black White Sneakers",price:9.09,img:"shoes.jpg"},
+{name:"Black Leather Jacket",price:9.09,img:"leather (1).jpg"},
+{name:"Black Cap",price:9.09,img:"cap.jpg"},
+{name:"Grey Trouser",price:9.09,img:"trousers (2).jpg"},
+{name:"Cream Sweater",price:9.09,img:"sweater.jpg"},
+{name:"Blue Baggy Jeans",price:9.09,img:"straight.jpg"},
+{name:"Blue Denim Jacket",price:9.09,img:"denim (1).jpg"}
 ];
 let cart=[],box=document.getElementById("products");
 products.forEach((p,i)=>{box.innerHTML+=`<div class="card"><img src="${p.img}"><h3>${p.name}</h3><p>£${p.price}</p><button onclick="add(${i})">Add to Cart</button></div>`;});
