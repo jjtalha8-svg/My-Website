@@ -146,7 +146,6 @@ function goPage3(){if(!name1.value||!email1.value||!phone1.value||!country1.valu
 if(!email1.value.includes("@"))return alert("Please enter a correct email");showPage("page3");}
 async function confirmOrder(){
  if(!name2.value||!phone2.value||!addr2.value){err.innerText="Please type all details again";return;}
- if(name1.value.trim().toLowerCase()!=name2.value.trim().toLowerCase()||phone1.value.trim()!=phone2.value.trim()||addr1.value.trim().toLowerCase()!=addr2.value.trim().toLowerCase()){err.innerText="❌ Details do not match. Please check and type again";return;}
  let order={name:name2.value,email:email1.value,phone1:phone1.value,phone2:phone2.value,country:country1.value,city:getCity(),address1:addr1.value,address2:addr2.value,postal:postal1.value,products:cart.map(c=>c.name).join(", "),total:cartTotal.innerText};
  try{await fetch(SHEET_URL,{method:"POST",mode:"no-cors",body:JSON.stringify(order)});}catch(e){}
  showPage("page4");}
