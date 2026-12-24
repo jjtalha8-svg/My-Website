@@ -135,7 +135,7 @@ function changeQty(n){quantity=Math.max(1,quantity+n);qty.innerText=quantity;}
 function addDetail(){if(!selectedSize)return alert("Please select a size first");
 for(let i=0;i<quantity;i++)cart.push({name:current.name+" (Size "+selectedSize+")",price:current.price});
 cartCount.innerText=cart.length;cartTotal.innerText=cart.reduce((a,b)=>a+b.price,0).toFixed(2);
-alert("Added to cart: "+current.name+" Size "+selectedSize);showPage("page1");}
+goPage2();}
 function showPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));document.getElementById(id).classList.add("active");window.scrollTo(0,0);}
 function goPage2(){if(!cart.length)return alert("Please add a product first");
 cartList.innerHTML="<b>Your Order:</b><br>"+cart.map(c=>"• "+c.name+" - £"+c.price).join("<br>")+"<br><b>Total: £"+cartTotal.innerText+"</b><hr>";showPage("page2");}
