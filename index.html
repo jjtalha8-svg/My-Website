@@ -6,40 +6,39 @@ body{font-family:Arial;margin:0;background:#f5f5f5}
 header{background:#111;color:#fff;padding:15px;text-align:center;position:sticky;top:0}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px}
 .card{background:#fff;padding:10px;border-radius:10px;text-align:center}
-.card img{width:100%;border-radius:10px;height:220px;object-fit:cover}
+.card img{width:100%;border-radius:10px;height:220px;object-fit:cover;cursor:pointer}
 button{background:#111;color:#fff;border:0;padding:12px;border-radius:8px;width:100%;font-weight:bold;cursor:pointer}
 input,textarea{width:100%;padding:12px;margin:7px 0;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
 .page{display:none;padding:15px}.active{display:block}
 .box{background:#fff;padding:15px;border-radius:10px}
+#popup{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.9);z-index:99;text-align:center}
+#popup img{max-width:95%;max-height:85%;margin-top:50px;border-radius:10px}
+#popup span{color:#fff;font-size:35px;position:absolute;top:10px;right:20px;cursor:pointer}
+#popup h3{color:#fff}
 </style></head><body>
 <header><h2>👑 CLASSIX COLLECTION</h2>
 <div>🛒 Cart: <span id="cartCount">0</span> | Total: £<span id="cartTotal">0</span></div></header>
+
+<div id="popup" onclick="this.style.display='none'"><span>×</span><img id="bigImg"><h3 id="bigName"></h3></div>
 
 <div id="page1" class="page active"><div class="grid" id="products"></div>
 <button onclick="goPage2()">NEXT - CHECKOUT →</button></div>
 
 <div id="page2" class="page"><h2>Address Details</h2><div class="box">
-<input id="name1" placeholder="Full Name">
-<input id="phone1" placeholder="Phone Number">
-<textarea id="addr1" placeholder="Full Address"></textarea>
-<input id="city1" placeholder="City / Post Code">
+<input id="name1" placeholder="Full Name"><input id="phone1" placeholder="Phone Number">
+<textarea id="addr1" placeholder="Full Address"></textarea><input id="city1" placeholder="City / Post Code">
 <button onclick="goPage3()">NEXT →</button>
-<button onclick="showPage('page1')" style="background:#777;margin-top:8px">Back</button>
-</div></div>
+<button onclick="showPage('page1')" style="background:#777;margin-top:8px">Back</button></div></div>
 
 <div id="page3" class="page"><h2>Again Confirm Address</h2>
 <p>Dobara wahi details type karo, match hona lazmi hai.</p><div class="box">
-<input id="name2" placeholder="Full Name Dobara Likho">
-<input id="phone2" placeholder="Phone Number Dobara Likho">
-<textarea id="addr2" placeholder="Full Address Dobara Likho"></textarea>
-<input id="city2" placeholder="City / Post Code Dobara">
+<input id="name2" placeholder="Full Name Dobara Likho"><input id="phone2" placeholder="Phone Number Dobara Likho">
+<textarea id="addr2" placeholder="Full Address Dobara Likho"></textarea><input id="city2" placeholder="City / Post Code Dobara">
 <p id="err" style="color:red;font-weight:bold"></p>
 <button onclick="confirmOrder()" style="background:green">✅ CONFIRM ORDER</button>
-<button onclick="showPage('page2')" style="background:#777;margin-top:8px">Back</button>
-</div></div>
+<button onclick="showPage('page2')" style="background:#777;margin-top:8px">Back</button></div></div>
 
-<div id="page4" class="page"><h2>✅ Order Confirm Ho Gaya!</h2>
-<p>Shukriya! Baqi deal WhatsApp pe hogi.</p>
+<div id="page4" class="page"><h2>✅ Order Confirm Ho Gaya!</h2><p>Shukriya! Baqi deal WhatsApp pe hogi.</p>
 <button onclick="location.reload()">Shop Again</button></div>
 
 <script>
@@ -53,19 +52,18 @@ let products=[
 {name:"Grey Trouser",price:9.09,img:"trousers (2).jpg"},
 {name:"Cream Sweater",price:9.09,img:"sweater.jpg"},
 {name:"Blue Baggy Jeans",price:9.09,img:"straight.jpg"},
-{name:"Blue Denim Jacket",price:9.09,img:"denim (1).jpg"}
-];
+{name:"Blue Denim Jacket",price:9.09,img:"denim (1).jpg"}];
 let cart=[],box=document.getElementById("products");
-products.forEach((p,i)=>{box.innerHTML+=`<div class="card"><img src="${p.img}"><h3>${p.name}</h3><p>£${p.price}</p><button onclick="add(${i})">Add to Cart</button></div>`;});
-function add(i){cart.push(products[i]);document.getElementById("cartCount").innerText=cart.length;document.getElementById("cartTotal").innerText=cart.reduce((a,b)=>a+b.price,0).toFixed(2);}
+products.forEach((p,i)=>{box.innerHTML+=`<div class="card"><img src="${p.img}" onclick="openPic(${i})"><h3>${p.name}</h3><p>£${p.price}</p><button onclick="add(${i})">Add to Cart</button></div>`;});
+function openPic(i){bigImg.src=products[i].img;bigName.innerText=products[i].name+" - £"+products[i].price;popup.style.display="block";}
+function add(i){cart.push(products[i]);cartCount.innerText=cart.length;cartTotal.innerText=cart.reduce((a,b)=>a+b.price,0).toFixed(2);}
 function showPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));document.getElementById(id).classList.add("active");window.scrollTo(0,0);}
 function goPage2(){if(!cart.length)return alert("Pehle product add karo");showPage("page2");}
 function goPage3(){if(!name1.value||!phone1.value||!addr1.value)return alert("Sari details bharo");showPage("page3");}
 async function confirmOrder(){
  if(!name2.value||!phone2.value||!addr2.value){err.innerText="Dobara sari details likhna lazmi hai";return;}
  if(name1.value.trim().toLowerCase()!=name2.value.trim().toLowerCase()||phone1.value.trim()!=phone2.value.trim()||addr1.value.trim().toLowerCase()!=addr2.value.trim().toLowerCase()){err.innerText="❌ Match nahi ho raha, dobara sahi likho";return;}
- let data={name:name2.value,phone1:phone1.value,phone2:phone2.value,address1:addr1.value,address2:addr2.value,city:city1.value,products:cart.map(c=>c.name).join(", "),total:document.getElementById("cartTotal").innerText};
+ let data={name:name2.value,phone1:phone1.value,phone2:phone2.value,address1:addr1.value,address2:addr2.value,city:city1.value,products:cart.map(c=>c.name).join(", "),total:cartTotal.innerText};
  try{await fetch(SHEET_URL,{method:"POST",mode:"no-cors",body:JSON.stringify(data)});}catch(e){}
- showPage("page4");
-}
+ showPage("page4");}
 </script></body></html>
