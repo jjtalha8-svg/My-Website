@@ -8,34 +8,47 @@ header{background:#111;color:#fff;padding:15px;text-align:center;position:sticky
 .card{background:#fff;padding:10px;border-radius:12px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.1)}
 .card img{width:100%;border-radius:10px;height:190px;object-fit:cover;cursor:pointer}
 .card h3{font-size:15px;margin:10px 0 5px}
-button{background:#111;color:#fff;border:0;padding:11px;border-radius:8px;width:100%;font-weight:bold;cursor:pointer}
+button{background:#111;color:#fff;border:0;padding:12px;border-radius:8px;width:100%;font-weight:bold;cursor:pointer}
 input,textarea{width:100%;padding:12px;margin:7px 0;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
 .page{display:none;padding:15px;max-width:600px;margin:auto}.active{display:block}
 #page1{max-width:1100px}
 .box{background:#fff;padding:15px;border-radius:10px}
-#popup{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.9);z-index:99;text-align:center}
-#popup img{max-width:95%;max-height:85%;margin-top:50px;border-radius:10px}
-#popup span{color:#fff;font-size:35px;position:absolute;top:10px;right:20px;cursor:pointer}
-#popup h3{color:#fff}
+.detail{background:#fff;border-radius:12px;padding:15px}
+.detail img{width:100%;max-height:450px;object-fit:contain;border-radius:10px;background:#eee}
+.sizebtn{width:auto;padding:10px 16px;margin:5px;background:#fff;color:#111;border:2px solid #111}
+.sizebtn.selected{background:#111;color:#fff}
+.qty{display:flex;align-items:center;gap:15px;margin:15px 0}
+.qty button{width:45px}
+.info{background:#f1f1f1;padding:12px;border-radius:8px;line-height:1.7}
 </style></head><body>
 <header><h2>👑 CLASSIX COLLECTION</h2>
+<div>🌍 Worldwide Shipping Available</div>
 <div>🛒 Cart: <span id="cartCount">0</span> | Total: £<span id="cartTotal">0</span></div></header>
-
-<div id="popup" onclick="this.style.display='none'"><span>×</span><img id="bigImg"><h3 id="bigName"></h3></div>
 
 <div id="page1" class="page active"><div class="grid" id="products"></div>
 <button onclick="goPage2()">NEXT - CHECKOUT →</button></div>
 
+<div id="detailPage" class="page"><div class="detail">
+<button onclick="showPage('page1')" style="background:#777;width:auto;padding:8px 15px">← Back</button>
+<img id="dImg"><h2 id="dName"></h2><h3 id="dPrice"></h3>
+<p><b>Size Select Karo:</b></p><div id="sizes"></div>
+<div class="qty"><b>Quantity:</b><button onclick="changeQty(-1)">-</button><span id="qty">1</span><button onclick="changeQty(1)">+</button></div>
+<button onclick="addDetail()">🛒 ADD TO CART</button>
+<div class="info" style="margin-top:15px">
+✅ Premium Quality<br>🌍 Worldwide Delivery - Poori Duniya Me Supply<br>🚚 Delivery Time Country Ke Hisab Se Hoga<br>📱 Baqi deal WhatsApp par hogi<br>↩️ Size ka masla ho to exchange ho jayega
+</div></div></div>
+
 <div id="page2" class="page"><h2>Address Details</h2><div class="box">
+<div id="cartList"></div>
 <input id="name1" placeholder="Full Name"><input id="phone1" placeholder="Phone Number">
-<textarea id="addr1" placeholder="Full Address"></textarea><input id="city1" placeholder="City / Post Code">
+<textarea id="addr1" placeholder="Full Address"></textarea><input id="city1" placeholder="City / Country / Post Code">
 <button onclick="goPage3()">NEXT →</button>
 <button onclick="showPage('page1')" style="background:#777;margin-top:8px">Back</button></div></div>
 
 <div id="page3" class="page"><h2>Again Confirm Address</h2>
 <p>Dobara wahi details type karo, match hona lazmi hai.</p><div class="box">
 <input id="name2" placeholder="Full Name Dobara Likho"><input id="phone2" placeholder="Phone Number Dobara Likho">
-<textarea id="addr2" placeholder="Full Address Dobara Likho"></textarea><input id="city2" placeholder="City / Post Code Dobara">
+<textarea id="addr2" placeholder="Full Address Dobara Likho"></textarea><input id="city2" placeholder="City / Country / Post Code Dobara">
 <p id="err" style="color:red;font-weight:bold"></p>
 <button onclick="confirmOrder()" style="background:green">✅ CONFIRM ORDER</button>
 <button onclick="showPage('page2')" style="background:#777;margin-top:8px">Back</button></div></div>
@@ -46,21 +59,31 @@ input,textarea{width:100%;padding:12px;margin:7px 0;border:1px solid #ccc;border
 <script>
 const SHEET_URL="PASTE_YOUR_GOOGLE_SCRIPT_URL_HERE";
 let products=[
-{name:"White Shirt",price:9.09,img:"shirt.jpg"},
-{name:"Black Cargo Pant",price:9.09,img:"joggers.jpg"},
-{name:"Black White Sneakers",price:9.09,img:"shoes.jpg"},
-{name:"Black Leather Jacket",price:9.09,img:"leather (1).jpg"},
-{name:"Black Cap",price:9.09,img:"cap.jpg"},
-{name:"Grey Trouser",price:9.09,img:"trousers (2).jpg"},
-{name:"Cream Sweater",price:9.09,img:"sweater.jpg"},
-{name:"Blue Baggy Jeans",price:9.09,img:"straight.jpg"},
-{name:"Blue Denim Jacket",price:9.09,img:"denim (1).jpg"}];
-let cart=[],box=document.getElementById("products");
-products.forEach((p,i)=>{box.innerHTML+=`<div class="card"><img src="${p.img}" onclick="openPic(${i})"><h3>${p.name}</h3><p>£${p.price}</p><button onclick="add(${i})">Add to Cart</button></div>`;});
-function openPic(i){bigImg.src=products[i].img;bigName.innerText=products[i].name+" - £"+products[i].price;popup.style.display="block";}
-function add(i){cart.push(products[i]);cartCount.innerText=cart.length;cartTotal.innerText=cart.reduce((a,b)=>a+b.price,0).toFixed(2);}
+{name:"White Shirt",price:9.09,img:"shirt.jpg",sizes:["S","M","L","XL"]},
+{name:"Black Cargo Pant",price:9.09,img:"joggers.jpg",sizes:["S","M","L","XL"]},
+{name:"Black White Sneakers",price:9.09,img:"shoes.jpg",sizes:["6","7","8","9","10","11"]},
+{name:"Black Leather Jacket",price:9.09,img:"leather (1).jpg",sizes:["S","M","L","XL"]},
+{name:"Black Cap",price:9.09,img:"cap.jpg",sizes:["Free Size"]},
+{name:"Grey Trouser",price:9.09,img:"trousers (2).jpg",sizes:["S","M","L","XL"]},
+{name:"Cream Sweater",price:9.09,img:"sweater.jpg",sizes:["S","M","L","XL"]},
+{name:"Blue Baggy Jeans",price:9.09,img:"straight.jpg",sizes:["S","M","L","XL"]},
+{name:"Blue Denim Jacket",price:9.09,img:"denim (1).jpg",sizes:["S","M","L","XL"]}];
+let cart=[],current=null,selectedSize="",quantity=1;
+let box=document.getElementById("products");
+products.forEach((p,i)=>{box.innerHTML+=`<div class="card"><img src="${p.img}" onclick="openDetail(${i})"><h3>${p.name}</h3><p>£${p.price}</p><button onclick="openDetail(${i})">View Product</button></div>`;});
+function openDetail(i){current=products[i];selectedSize="";quantity=1;qty.innerText=1;
+dImg.src=current.img;dName.innerText=current.name;dPrice.innerText="£"+current.price;
+sizes.innerHTML="";current.sizes.forEach(s=>{sizes.innerHTML+=`<button class="sizebtn" onclick="selectSize(this,'${s}')">${s}</button>`;});
+showPage("detailPage");}
+function selectSize(btn,s){selectedSize=s;document.querySelectorAll(".sizebtn").forEach(b=>b.classList.remove("selected"));btn.classList.add("selected");}
+function changeQty(n){quantity=Math.max(1,quantity+n);qty.innerText=quantity;}
+function addDetail(){if(!selectedSize)return alert("Pehle size select karo");
+for(let i=0;i<quantity;i++)cart.push({name:current.name+" (Size "+selectedSize+")",price:current.price});
+cartCount.innerText=cart.length;cartTotal.innerText=cart.reduce((a,b)=>a+b.price,0).toFixed(2);
+alert("Cart me add ho gaya: "+current.name+" Size "+selectedSize);showPage("page1");}
 function showPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));document.getElementById(id).classList.add("active");window.scrollTo(0,0);}
-function goPage2(){if(!cart.length)return alert("Pehle product add karo");showPage("page2");}
+function goPage2(){if(!cart.length)return alert("Pehle product add karo");
+cartList.innerHTML="<b>Tumhara Order:</b><br>"+cart.map(c=>"• "+c.name+" - £"+c.price).join("<br>")+"<br><b>Total: £"+cartTotal.innerText+"</b><hr>";showPage("page2");}
 function goPage3(){if(!name1.value||!phone1.value||!addr1.value)return alert("Sari details bharo");showPage("page3");}
 async function confirmOrder(){
  if(!name2.value||!phone2.value||!addr2.value){err.innerText="Dobara sari details likhna lazmi hai";return;}
