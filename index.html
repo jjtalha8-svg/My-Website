@@ -1,272 +1,71 @@
-
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CLASSIX COLLECTION</title>
-
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
-body{background:#f6f5f2;color:#171717}
-header{background:#151515;color:white;text-align:center;padding:25px 10px}
-header h1{font-size:28px;letter-spacing:3px}
-header p{font-size:12px;margin-top:8px;color:#ddd}
-.sale{background:#a77b42;color:white;text-align:center;padding:12px;font-weight:bold}
-main{max-width:1250px;margin:auto;padding:15px}
-.section-title{font-size:22px;margin:30px 0 15px;border-bottom:2px solid #a77b42;padding-bottom:10px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-.card{background:white;border-radius:9px;overflow:hidden;box-shadow:0 3px 12px #0001}
-.main-img{width:100%;height:210px;object-fit:cover;display:block;background:#eee}
-.card-body{padding:11px}
-.card h3{font-size:14px;min-height:34px}
-.category{font-size:10px;color:#98713e;display:block;margin-bottom:7px}
-.price{font-size:19px;font-weight:bold;margin:8px 0}
-.old-price{font-size:12px;color:#888;text-decoration:line-through;margin-left:5px;font-weight:normal}
-.discount{font-size:11px;color:#b00020;font-weight:bold}
-.return{font-size:11px;color:green;margin:8px 0}
-.thumbs{display:flex;gap:5px;margin:10px 0}
-.thumbs img{width:25%;height:48px;object-fit:cover;border:2px solid #eee;border-radius:5px;cursor:pointer}
-.thumbs img.active{border-color:#a77b42}
-.btn{width:100%;background:#171717;color:white;border:0;padding:11px;border-radius:5px;margin-top:8px;font-weight:bold;cursor:pointer}
-.btn:hover{background:#a77b42}
-.cart-box{background:white;padding:18px;margin:30px 0;border-radius:9px}
-.cart-item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid #eee;font-size:12px}
-.qty button{padding:4px 9px;cursor:pointer}
-.total{text-align:right;font-size:20px;font-weight:bold;margin-top:15px}
-.checkout{background:#a77b42;color:white;border:0;width:100%;padding:14px;margin-top:15px;border-radius:5px;font-weight:bold;cursor:pointer}
-footer{background:#151515;color:white;text-align:center;padding:22px;font-size:12px}
-@media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr);gap:20px}.main-img{height:270px}}
-@media(min-width:1050px){.grid{grid-template-columns:repeat(4,1fr)}}
-</style>
-</head>
+body{font-family:Arial;margin:0;background:#f5f5f5}
+header{background:#111;color:#fff;padding:15px;text-align:center;position:sticky;top:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px}
+.card{background:#fff;padding:10px;border-radius:10px;text-align:center}
+.card img{width:100%;border-radius:10px;height:220px;object-fit:cover}
+button{background:#111;color:#fff;border:0;padding:12px;border-radius:8px;width:100%;font-weight:bold;cursor:pointer}
+input,textarea{width:100%;padding:12px;margin:7px 0;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
+.page{display:none;padding:15px}.active{display:block}
+.box{background:#fff;padding:15px;border-radius:10px}
+</style></head><body>
+<header><h2>👑 CLASSIX COLLECTION</h2>
+<div>🛒 Cart: <span id="cartCount">0</span> | Total: £<span id="cartTotal">0</span></div></header>
 
-<body>
+<div id="page1" class="page active"><div class="grid" id="products"></div>
+<button onclick="goPage2()">NEXT - CHECKOUT →</button></div>
 
-<header>
-<h1>CLASSIX COLLECTION</h1>
-<p>PREMIUM FASHION | STYLE | QUALITY</p>
-</header>
+<div id="page2" class="page"><h2>Address Details</h2><div class="box">
+<input id="name1" placeholder="Full Name">
+<input id="phone1" placeholder="Phone Number">
+<textarea id="addr1" placeholder="Full Address"></textarea>
+<input id="city1" placeholder="City / Post Code">
+<button onclick="goPage3()">NEXT →</button>
+<button onclick="showPage('page1')" style="background:#777;margin-top:8px">Back</button>
+</div></div>
 
-<div class="sale">SPECIAL SALE - 30% OFF</div>
+<div id="page3" class="page"><h2>Again Confirm Address</h2>
+<p>Dobara wahi details type karo, match hona lazmi hai.</p><div class="box">
+<input id="name2" placeholder="Full Name Dobara Likho">
+<input id="phone2" placeholder="Phone Number Dobara Likho">
+<textarea id="addr2" placeholder="Full Address Dobara Likho"></textarea>
+<input id="city2" placeholder="City / Post Code Dobara">
+<p id="err" style="color:red;font-weight:bold"></p>
+<button onclick="confirmOrder()" style="background:green">✅ CONFIRM ORDER</button>
+<button onclick="showPage('page2')" style="background:#777;margin-top:8px">Back</button>
+</div></div>
 
-<main>
-
-<h2 class="section-title">BOYS COLLECTION</h2>
-<div class="grid" id="boys"></div>
-
-<h2 class="section-title">LADIES COLLECTION</h2>
-<div class="grid" id="ladies"></div>
-
-<h2 class="section-title">KIDS COLLECTION</h2>
-<div class="grid" id="kids"></div>
-
-<div class="cart-box">
-<h2>Your Shopping Cart</h2>
-<div id="cartItems">Your cart is empty.</div>
-<div class="total" id="total">Total: £0.00</div>
-<button class="checkout" onclick="checkout()">CHECKOUT</button>
-</div>
-
-</main>
-
-<footer>
-CLASSIX COLLECTION<br><br>
-Premium Fashion Store - United Kingdom
-</footer>
+<div id="page4" class="page"><h2>✅ Order Confirm Ho Gaya!</h2>
+<p>Shukriya! Baqi deal WhatsApp pe hogi.</p>
+<button onclick="location.reload()">Shop Again</button></div>
 
 <script>
-
-// IMAGE FALLBACK
-const fallback = "data:image/svg+xml;charset=UTF-8," +
-encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="600" height="750">
-<rect width="100%" height="100%" fill="#eeeae3"/>
-<text x="50%" y="48%" text-anchor="middle" font-size="25" fill="#777">CLASSIX COLLECTION</text>
-<text x="50%" y="54%" text-anchor="middle" font-size="16" fill="#999">Product Image</text>
-</svg>`);
-
-// PRODUCT DATA
-// Prices shown are already reduced by 30%.
-// Images use direct Unsplash image links.
-
-const products = [
-
-const products = [
-  {id:1, name:"Leather Jacket", cat:"boys", price:34.99, old:49.99, img:"leather.jpg"},
-  {id:2, name:"Denim Jacket", cat:"boys", price:24.99, old:39.99, img:"denim.jpg"},
-  {id:3, name:"Baggy Trousers", cat:"boys", price:19.99, old:29.99, img:"trousers.jpg"},
-  {id:4, name:"Baggy Jeans", cat:"boys", price:28.99, old:44.99, img:"baggy.jpg"},
-  {id:5, name:"Fashion Caps", cat:"boys", price:14.99, old:22.99, img:"cap.jpg"},
-  {id:6, name:"Straight Jeans", cat:"boys", price:24.99, old:37.99, img:"straight.jpg"},
-  {id:7, name:"White Half Sleeve Shirt", cat:"boys", price:9.99, old:14.99, img:"shirt.jpg"},
-  {id:8, name:"Sweater", cat:"boys", price:18.99, old:27.99, img:"sweater.jpg"},
-  {id:9, name:"Joggers", cat:"boys", price:16.99, old:24.99, img:"joggers.jpg"},
-  {id:10, name:"Shoes", cat:"boys", price:31.99, old:48.99, img:"shoes.jpg"},
-
-{id:11,cat:"ladies",name:"Ladies Long Coat",price:38.49,old:54.99,img:"photo-1539533018447-63fcce2678e3"},
-{id:12,cat:"ladies",name:"Ladies Sandals",price:17.49,old:24.99,img:"photo-1543163521-1bf539c55dd2"},
-{id:13,cat:"ladies",name:"Ladies Casual Coat",price:31.49,old:44.99,img:"photo-1548624149-f3e5c2b90c93"},
-{id:14,cat:"ladies",name:"Ladies Shoes",price:24.49,old:34.99,img:"photo-1542291026-7eec264c27ff"},
-{id:15,cat:"ladies",name:"Ladies Winter Cap",price:9.09,old:12.99,img:"photo-1576871337622-98d48d1cf531"},
-{id:16,cat:"ladies",name:"Ladies Sweater",price:19.59,old:27.99,img:"photo-1576566588028-4147f3842f27"},
-{id:17,cat:"ladies",name:"Ladies Trousers",price:18.19,old:25.99,img:"photo-1517438476312-10d79c077509"},
-{id:18,cat:"ladies",name:"Ladies T-Shirt",price:11.19,old:15.99,img:"photo-1521572163474-6864f9cf17ab"},
-{id:19,cat:"ladies",name:"Ladies Bags",price:27.99,old:39.99,img:"photo-1584917865442-de89df76afd3"},
-{id:20,cat:"ladies",name:"Ladies Summer Shirt",price:13.99,old:19.99,img:"photo-1551488831-00ddcb6c6bd3"},
-
-{id:21,cat:"kids",name:"Kids Shoes",price:13.99,old:19.99,img:"photo-1514989940723-e8e51635b782"},
-{id:22,cat:"kids",name:"Kids Shirt",price:9.09,old:12.99,img:"photo-1519238263530-99bdd11df2ea"},
-{id:23,cat:"kids",name:"Kids Coat",price:20.99,old:29.99,img:"photo-1519689680058-324335c77eba"},
-{id:24,cat:"kids",name:"Boys Shalwar Kameez",price:17.49,old:24.99,img:"photo-1519457431-44ccd64a579b"},
-{id:25,cat:"kids",name:"Kids Jacket",price:19.59,old:27.99,img:"photo-1519238263530-99bdd11df2ea"},
-{id:26,cat:"kids",name:"Kids Cap",price:6.99,old:9.99,img:"photo-1588850561407-ed78c282e89b"},
-{id:27,cat:"kids",name:"Kids Pants",price:10.49,old:14.99,img:"photo-1503919005314-30d93d07d823"},
-{id:28,cat:"kids",name:"Kids Tracksuit",price:17.49,old:24.99,img:"photo-1519238263530-99bdd11df2ea"},
-{id:29,cat:"kids",name:"Baby Tracksuit",price:13.29,old:18.99,img:"photo-1519689680058-324335c77eba"},
-{id:30,cat:"kids",name:"Kids Hoodie",price:13.99,old:19.99,img:"photo-1519238263530-99bdd11df2ea"}
-
+const SHEET_URL="PASTE_YOUR_GOOGLE_SCRIPT_URL_HERE";
+let products=[
+{name:"White Shirt",price:9.09,img:"p1.jpg"},
+{name:"Black Cargo Pant",price:9.09,img:"p2.jpg"},
+{name:"Black White Sneakers",price:9.09,img:"p3.jpg"},
+{name:"Black Leather Jacket",price:9.09,img:"p4.jpg"},
+{name:"Black Cap",price:9.09,img:"p5.jpg"},
+{name:"Grey Trouser",price:9.09,img:"p6.jpg"},
+{name:"Cream Sweater",price:9.09,img:"p7.jpg"},
+{name:"Blue Baggy Jeans",price:9.09,img:"p8.jpg"},
+{name:"Blue Denim Jacket",price:9.09,img:"p9.jpg"}
 ];
-
-let cart = {};
-
-// IMAGE LINK
-function getImage(photo){
-return "https://images.unsplash.com/"+photo+
-"?auto=format&fit=crop&w=700&q=85";
+let cart=[],box=document.getElementById("products");
+products.forEach((p,i)=>{box.innerHTML+=`<div class="card"><img src="${p.img}"><h3>${p.name}</h3><p>£${p.price}</p><button onclick="add(${i})">Add to Cart</button></div>`;});
+function add(i){cart.push(products[i]);document.getElementById("cartCount").innerText=cart.length;document.getElementById("cartTotal").innerText=cart.reduce((a,b)=>a+b.price,0).toFixed(2);}
+function showPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));document.getElementById(id).classList.add("active");window.scrollTo(0,0);}
+function goPage2(){if(!cart.length)return alert("Pehle product add karo");showPage("page2");}
+function goPage3(){if(!name1.value||!phone1.value||!addr1.value)return alert("Sari details bharo");showPage("page3");}
+async function confirmOrder(){
+ if(!name2.value||!phone2.value||!addr2.value){err.innerText="Dobara sari details likhna lazmi hai";return;}
+ if(name1.value.trim().toLowerCase()!=name2.value.trim().toLowerCase()||phone1.value.trim()!=phone2.value.trim()||addr1.value.trim().toLowerCase()!=addr2.value.trim().toLowerCase()){err.innerText="❌ Match nahi ho raha, dobara sahi likho";return;}
+ let data={name:name2.value,phone1:phone1.value,phone2:phone2.value,address1:addr1.value,address2:addr2.value,city:city1.value,products:cart.map(c=>c.name).join(", "),total:document.getElementById("cartTotal").innerText};
+ try{await fetch(SHEET_URL,{method:"POST",mode:"no-cors",body:JSON.stringify(data)});}catch(e){}
+ showPage("page4");
 }
-
-// DISPLAY PRODUCTS
-function render(){
-
-products.forEach(p=>{
-
-const card=document.createElement("div");
-card.className="card";
-
-const image=getImage(p.img);
-
-card.innerHTML=`
-<img class="main-img"
-src="${image}"
-alt="${p.name}"
-onerror="this.onerror=null;this.src=fallback"
-loading="lazy">
-
-<div class="card-body">
-
-<span class="category">${p.cat.toUpperCase()} COLLECTION</span>
-
-<h3>${p.name}</h3>
-
-<div class="price">
-£${p.price.toFixed(2)}
-<span class="old-price">£${p.old.toFixed(2)}</span>
-</div>
-
-<div class="discount">30% OFF</div>
-<div class="return">30 Days Easy Return</div>
-
-<div class="thumbs">
-${[1,2,3,4].map((n)=>`
-<img src="${image}"
-class="${n===1?'active':''}"
-alt="${p.name}"
-onerror="this.onerror=null;this.src=fallback">
-`).join("")}
-</div>
-
-<button class="btn" onclick="addToCart(${p.id})">
-ADD TO CART
-</button>
-
-</div>
-`;
-
-const main=card.querySelector(".main-img");
-const thumbs=card.querySelectorAll(".thumbs img");
-
-thumbs.forEach(thumb=>{
-thumb.addEventListener("click",()=>{
-thumbs.forEach(t=>t.classList.remove("active"));
-thumb.classList.add("active");
-main.src=thumb.src;
-});
-});
-
-document.getElementById(p.cat).appendChild(card);
-
-});
-
-}
-
-// ADD TO CART
-function addToCart(id){
-cart[id]=(cart[id]||0)+1;
-renderCart();
-}
-
-// CHANGE QUANTITY
-function changeQty(id,amount){
-cart[id]=(cart[id]||0)+amount;
-if(cart[id]<=0)delete cart[id];
-renderCart();
-}
-
-// CART DISPLAY
-function renderCart(){
-
-const items=document.getElementById("cartItems");
-let total=0;
-
-if(Object.keys(cart).length===0){
-items.innerHTML="Your cart is empty.";
-document.getElementById("total").innerText="Total: £0.00";
-return;
-}
-
-let html="";
-
-for(let id in cart){
-
-const p=products.find(x=>x.id==id);
-const subtotal=p.price*cart[id];
-total+=subtotal;
-
-html+=`
-<div class="cart-item">
-<span>${p.name}</span>
-<span class="qty">
-<button onclick="changeQty(${id},-1)">-</button>
-${cart[id]}
-<button onclick="changeQty(${id},1)">+</button>
-</span>
-<strong>£${subtotal.toFixed(2)}</strong>
-</div>
-`;
-
-}
-
-items.innerHTML=html;
-document.getElementById("total").innerText="Total: £"+total.toFixed(2);
-
-}
-
-// CHECKOUT DEMO
-function checkout(){
-
-if(Object.keys(cart).length===0){
-alert("Your cart is empty!");
-return;
-}
-
-alert("Thank you for shopping at CLASSIX COLLECTION! Online payment setup is required to complete your order.");
-
-}
-
-render();
-renderCart();
-
-</script>
-
-</body>
-</html>
+</script></body></html>
